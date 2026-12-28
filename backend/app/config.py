@@ -18,11 +18,12 @@ def _required(name: str, min_length: int) -> str:
 def _database_url() -> str:
     if url := os.getenv("DATABASE_URL"):
         return url
-    folder = Path(os.getenv("DATA_DIR") or ROOT / "data")
-    folder.mkdir(parents=True, exist_ok=True)
-    return f"sqlite:///{(folder / 'app.db').as_posix()}"
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    return f"sqlite:///{(DATA_DIR / 'app.db').as_posix()}"
 
 
+DATA_DIR = Path(os.getenv("DATA_DIR") or ROOT / "data")
+UPLOADS = DATA_DIR / "uploads"
 ADMIN_PASSWORD = _required("ADMIN_PASSWORD", 12)
 SECRET_KEY = _required("SECRET_KEY", 32)
 DATABASE_URL = _database_url()

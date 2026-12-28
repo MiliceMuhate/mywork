@@ -44,6 +44,9 @@ form { display: grid; gap: 18px; }
 .login { max-width: 360px; margin: 14vh auto 0; }
 label { display: grid; gap: 6px; font-weight: 600; }
 input, textarea { width: 100%; padding: 11px 12px; border: 1px solid #858ba0; border-radius: 6px; font: 400 16px/1.4 'Familjen Grotesk', system-ui, sans-serif; color: inherit; background: #fff; resize: vertical; }
+small { font-weight: 400; font-size: 14px; color: var(--soft); }
+.preview { display: grid; gap: 10px; justify-items: start; }
+.preview img { width: 100%; max-width: 320px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 6px; border: 1px solid var(--line); }
 .error { color: #b3151b; font-weight: 600; }
 ul { list-style: none; margin: 20px 0 0; padding: 0; }
 li { display: flex; align-items: center; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); }
@@ -52,3 +55,10 @@ li span { margin-right: auto; font-weight: 600; overflow-wrap: anywhere; }
 @media (max-width: 760px) {
   .hero, article, .columns { grid-template-columns: minmax(0, 1fr); }
 }
+::file-selector-button { font: inherit; }
+.info .kind { margin-bottom: 8px; color: var(--soft); font-weight: 600; }
+li small { display: block; }
+fieldset { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0; padding: 0; border: 0; }
+legend { padding: 0; font-weight: 600; }
+fieldset label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 400; cursor: pointer; }
+input[type='radio'] { width: 20px; height: 20px; margin: 0; accent-color: var(--blue); }

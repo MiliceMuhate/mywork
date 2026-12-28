@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api } from './api.js'
+import { api, imageSrc } from './api.js'
 import { profile } from './profile.js'
 
 const contacts = [
@@ -20,7 +20,7 @@ function Cover({ project }) {
   return (
     <a className={`cover tone${project.id % 4}`} href={project.live_url} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
       {project.image_url && !failed
-        ? <img src={project.image_url} alt="" loading="lazy" onError={() => setFailed(true)} />
+        ? <img src={imageSrc(project.image_url)} alt="" loading="lazy" onError={() => setFailed(true)} />
         : <span>{project.title}</span>}
     </a>
   )
@@ -31,12 +31,17 @@ function Project({ project }) {
     <article>
       <Cover project={project} />
       <div className="info">
-        <h2>{project.title}</h2>
+        <div>
+          <p className="kind">{project.company ? `Projeto de empresa: ${project.company}` : 'Projeto pessoal'}</p>
+          <h2>{project.title}</h2>
+        </div>
         <p>{project.description}</p>
         {project.stack.length > 0 && <p className="stack">{project.stack.join(', ')}</p>}
         <div className="actions">
           <a className="button" href={project.live_url} target="_blank" rel="noreferrer" aria-label={`Abrir ${project.title} em produção`}>Abrir projeto</a>
-          <a className="button quiet" href={project.github_url} target="_blank" rel="noreferrer" aria-label={`${codeLabel(project.github_url)}: ${project.title}`}>{codeLabel(project.github_url)}</a>
+          {project.github_url && (
+            <a className="button quiet" href={project.github_url} target="_blank" rel="noreferrer" aria-label={`${codeLabel(project.github_url)}: ${project.title}`}>{codeLabel(project.github_url)}</a>
+          )}
         </div>
       </div>
     </article>

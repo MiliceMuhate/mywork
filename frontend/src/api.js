@@ -1,13 +1,17 @@
 // O ShipFast define VITE_API_URL no build (/api).
 const BASE = import.meta.env.VITE_API_URL ?? '/api'
 
+// As imagens enviadas são guardadas como /images/...; as externas têm o endereço completo.
+export const imageSrc = (url) => (url?.startsWith('/') ? BASE + url : url)
+
 export async function api(path, method = 'GET', body) {
+  const isFile = body instanceof Blob
   let response
   try {
     response = await fetch(`${BASE}${path}`, {
       method,
-      headers: body ? { 'Content-Type': 'application/json' } : undefined,
-      body: body ? JSON.stringify(body) : undefined,
+      headers: body && !isFile ? { 'Content-Type': 'application/json' } : undefined,
+      body: body && !isFile ? JSON.stringify(body) : body,
     })
   } catch {
     throw new Error('Sem ligação ao servidor. Tenta de novo.')
@@ -25,5 +29,5 @@ export async function api(path, method = 'GET', body) {
 
 const LABELS = {
   title: 'Nome', description: 'Descrição', stack: 'Tecnologias',
-  live_url: 'Link de produção', github_url: 'Link do código', image_url: 'Imagem',
+  company: 'Nome da empresa', live_url: 'Link de produção', github_url: 'Link do código', image_url: 'Imagem',
 }

@@ -35,6 +35,6 @@ O nome, a apresentação e os contactos estão em `frontend/src/profile.js`.
 3. Em **Variáveis do backend**, define `ADMIN_PASSWORD` com pelo menos 12 caracteres. Sem ela, o backend não arranca.
 4. **Publicar**. Cada `git push` seguinte faz deploy sozinho.
 
-O ShipFast cria `SECRET_KEY` e `DATABASE_URL`. Os projetos ficam em `/data/app.db`, que se mantém entre deploys e entra no backup diário.
+O ShipFast cria `SECRET_KEY` e `DATABASE_URL`. Os projetos ficam em `/data/app.db` e as imagens em `/data/uploads`; ambos se mantêm entre deploys e entram no backup diário.
 
 Usa um domínio ou o endereço automático, ambos com HTTPS. O acesso por IP não tem HTTPS e envia a password sem cifra.

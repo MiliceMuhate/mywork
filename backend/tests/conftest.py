@@ -1,8 +1,10 @@
 import os
+import tempfile
 
 os.environ.update(
     ADMIN_PASSWORD="password-de-teste", SECRET_KEY="x" * 32,
     DATABASE_URL="sqlite:///:memory:", APP_URL="http://localhost",
+    DATA_DIR=tempfile.mkdtemp(),
 )
 
 import pytest
