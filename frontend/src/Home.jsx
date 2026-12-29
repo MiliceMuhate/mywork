@@ -67,7 +67,7 @@ export default function Home() {
           <p>{profile.intro}</p>
           {contacts.length > 0 && (
             <nav aria-label="Contactos">
-              {contacts.map((c) => <a key={c.label} href={c.href}>{c.label}</a>)}
+              {contacts.map((c) => <a key={c.label} href={c.href} target="_blank" rel="noreferrer">{c.label}</a>)}
             </nav>
           )}
         </div>

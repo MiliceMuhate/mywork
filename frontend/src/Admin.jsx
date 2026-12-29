@@ -169,7 +169,7 @@ export default function Admin() {
     <main className="admin" ref={top}>
       <div className="bar">
         <h1>Os meus projetos</h1>
-        <Link to="/">Ver página pública</Link>
+        <Link to="/" target="_blank">Ver página pública</Link>
         <button className="quiet" onClick={logout}>Sair</button>
       </div>
       {error && <p className="error" role="alert">{error}</p>}
