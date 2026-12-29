@@ -17,9 +17,10 @@ function codeLabel(url) {
 
 function Cover({ project }) {
   const [failed, setFailed] = useState(false)
+  const hasImage = project.image_url && !failed
   return (
-    <a className={`cover tone${project.id % 4}`} href={project.live_url} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-      {project.image_url && !failed
+    <a className={`cover ${hasImage ? 'photo' : `tone${project.id % 4}`}`} href={project.live_url} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+      {hasImage
         ? <img src={imageSrc(project.image_url)} alt="" loading="lazy" onError={() => setFailed(true)} />
         : <span>{project.title}</span>}
     </a>

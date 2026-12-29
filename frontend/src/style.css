@@ -1,4 +1,4 @@
-:root { --blue: #1f3bff; --ink: #101426; --soft: #555b70; --line: #d5d8e2; --gutter: max(5vw, 16px); }
+:root { --blue: #1f3bff; --ink: #101426; --soft: #555b70; --line: #d5d8e2; --gutter: max(5vw, 16px, (100vw - 1320px) / 2); }
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.55 'Familjen Grotesk', system-ui, sans-serif; }
 h1, h2, p { margin: 0; overflow-wrap: anywhere; }
@@ -15,9 +15,11 @@ a { color: inherit; text-underline-offset: 4px; }
 .projects { padding: 0 var(--gutter) 64px; }
 article { display: grid; grid-template-columns: 3fr 2fr; gap: 24px 6vw; align-items: center; padding: clamp(32px, 5vw, 72px) 0; }
 article + article { border-top: 1px solid var(--line); }
-.cover { display: flex; align-items: flex-end; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 6px; text-decoration: none; background: var(--tone); color: var(--on); }
-.cover img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.cover span { padding: 0 24px 20px; font-size: clamp(36px, 6vw, 88px); font-weight: 700; line-height: 0.95; letter-spacing: -0.04em; overflow-wrap: anywhere; }
+.cover { display: flex; align-items: flex-end; aspect-ratio: 16 / 10; border-radius: 6px; text-decoration: none; background: var(--tone); color: var(--on); }
+/* A imagem aparece inteira; as muito altas são limitadas e centradas sobre o fundo. */
+.photo { aspect-ratio: auto; overflow: hidden; background: #eef0f6; border: 1px solid var(--line); }
+.cover img { display: block; width: 100%; height: auto; max-height: min(620px, 80vh); object-fit: contain; }
+.cover span { padding: 20px 24px; font-size: clamp(32px, 5vw, 76px); font-weight: 700; line-height: 0.95; letter-spacing: -0.04em; overflow-wrap: anywhere; }
 .tone0 { --tone: #ffb400; --on: #101426; }
 .tone1 { --tone: #101426; --on: #fff; }
 .tone2 { --tone: #ff6a4d; --on: #101426; }
@@ -46,17 +48,18 @@ label { display: grid; gap: 6px; font-weight: 600; }
 input, textarea { width: 100%; padding: 11px 12px; border: 1px solid #858ba0; border-radius: 6px; font: 400 16px/1.4 'Familjen Grotesk', system-ui, sans-serif; color: inherit; background: #fff; resize: vertical; }
 small { font-weight: 400; font-size: 14px; color: var(--soft); }
 .preview { display: grid; gap: 10px; justify-items: start; }
-.preview img { width: 100%; max-width: 320px; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 6px; border: 1px solid var(--line); }
+.preview img { width: 100%; max-width: 320px; height: auto; max-height: 320px; object-fit: contain; background: #eef0f6; border-radius: 6px; border: 1px solid var(--line); }
 .error { color: #b3151b; font-weight: 600; }
 ul { list-style: none; margin: 20px 0 0; padding: 0; }
 li { display: flex; align-items: center; gap: 8px; padding: 12px 0; border-top: 1px solid var(--line); }
 li span { margin-right: auto; font-weight: 600; overflow-wrap: anywhere; }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .hero, article, .columns { grid-template-columns: minmax(0, 1fr); }
 }
 ::file-selector-button { font: inherit; }
 .info .kind { margin-bottom: 8px; color: var(--soft); font-weight: 600; }
+li button { flex: none; }
 li small { display: block; }
 fieldset { display: flex; flex-wrap: wrap; gap: 4px 28px; margin: 0; padding: 0; border: 0; }
 legend { padding: 0; font-weight: 600; }
